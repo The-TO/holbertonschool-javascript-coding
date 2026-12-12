@@ -17,6 +17,7 @@ const teacher3: Teacher = {
 };
 
 console.log(teacher3);
+
 // Task 2 : interface Directors
 interface Directors extends Teacher {
   numberOfReports: number;
@@ -31,6 +32,7 @@ const director1: Directors = {
 };
 
 console.log(director1);
+
 // Task 3 : printTeacher
 interface printTeacherFunction {
   (firstName: string, lastName: string): string;
@@ -41,3 +43,39 @@ const printTeacher: printTeacherFunction = (firstName: string, lastName: string)
 };
 
 console.log(printTeacher('John', 'Doe'));
+
+// Task 4 : StudentClass
+interface StudentConstructor {
+  new (firstName: string, lastName: string): StudentClassInterface;
+}
+
+interface StudentClassInterface {
+  workOnHomework(): string;
+  displayName(): string;
+}
+
+class StudentClass implements StudentClassInterface {
+  private firstName: string;
+  private lastName: string;
+
+  constructor(firstName: string, lastName: string) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+  }
+
+  workOnHomework(): string {
+    return 'Currently working';
+  }
+
+  displayName(): string {
+    return this.firstName;
+  }
+}
+
+function createStudent(ctor: StudentConstructor, firstName: string, lastName: string): StudentClassInterface {
+  return new ctor(firstName, lastName);
+}
+
+const student: StudentClassInterface = createStudent(StudentClass, 'John', 'Doe');
+console.log(student.displayName());
+console.log(student.workOnHomework());
