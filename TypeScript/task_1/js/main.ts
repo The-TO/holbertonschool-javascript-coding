@@ -1,19 +1,14 @@
-// Task 1 : interface Teacher
-interface Teacher {
-  readonly firstName: string;
-  readonly lastName: string;
-  fullTimeEmployee: boolean;
-  yearsOfExperience?: number;
-  location: string;
-  [propName: string]: any;
+// Task 2 : interface Directors
+interface Directors extends Teacher {
+  numberOfReports: number;
 }
 
-const teacher3: Teacher = {
+const director1: Directors = {
   firstName: 'John',
-  fullTimeEmployee: false,
   lastName: 'Doe',
   location: 'London',
-  contract: false,
+  fullTimeEmployee: true,
+  numberOfReports: 17,
 };
 
-console.log(teacher3);
+console.log(director1);
