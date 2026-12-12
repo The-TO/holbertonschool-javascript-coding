@@ -1,14 +1,10 @@
-// Task 2 : interface Directors
-interface Directors extends Teacher {
-  numberOfReports: number;
+// Task 3 : printTeacher
+interface printTeacherFunction {
+  (firstName: string, lastName: string): string;
 }
 
-const director1: Directors = {
-  firstName: 'John',
-  lastName: 'Doe',
-  location: 'London',
-  fullTimeEmployee: true,
-  numberOfReports: 17,
+const printTeacher: printTeacherFunction = (firstName: string, lastName: string): string => {
+  return `${firstName.charAt(0)}. ${lastName}`;
 };
 
-console.log(director1);
+console.log(printTeacher('John', 'Doe'));
